@@ -1,0 +1,52 @@
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-md-4">
+            <!-- Profile Image -->
+            <div class="card card-primary card-outline">
+                <div class="card-body box-profile">
+                    <h3 class="profile-username text-center">
+                        <%= user.name %>
+                    </h3>
+
+                    <p class="text-muted text-center">
+                        Member since <%= new Date(user.createdAt).toLocaleDateString() %>
+                    </p>
+
+                    <ul class="list-group list-group-unbordered mb-3">
+                        <li class="list-group-item">
+                            <b>Email</b> <a class="float-right">
+                                <%= user.email %>
+                            </a>
+                        </li>
+                        <li class="list-group-item">
+                            <b>User ID</b> <a class="float-right text-sm">
+                                <%= user.id %>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-header bg-purple">
+                    <h3 class="card-title">Account Details</h3>
+                </div>
+                <!-- /.card-header -->
+                <div class="card-body">
+                    <strong><i class="fas fa-envelope mr-1"></i> Email</strong>
+                    <p class="text-muted">
+                        <%= user.email %>
+                    </p>
+                    <hr>
+                    <strong><i class="far fa-clock mr-1"></i> Last Updated</strong>
+                    <p class="text-muted">
+                        <%= new Date(user.updatedAt).toLocaleString() %>
+                    </p>
+                </div>
+                <!-- /.card-body -->
+            </div>
+        </div>
+    </div>
+</div>
