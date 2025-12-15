@@ -36,7 +36,10 @@ router.get('/api/users/data', userController.getJsonUsersData)
 router.get('/users', isAuthenticated, userController.renderUsers)
 router.get('/users/:id', isAuthenticated, userController.renderViewUser)
 
-router.get('/not-found', (req, res) => res.status(404).render('partials/404'))
-router.use(/(.*)/, (req, res) => res.status(404).render('partials/404'))
+router.get('/site-setting', isAuthenticated, dashboardController.renderSiteSetting)
+router.post('/api/site-setting', upload('site').single('logo'), dashboardController.updateSiteSetting)
+
+router.get('/not-found', isAuthenticated, (req, res) => res.status(404).render('partials/404'))
+router.use(/(.*)/, isAuthenticated, (req, res) => res.status(404).render('partials/404'))
 
 export default router

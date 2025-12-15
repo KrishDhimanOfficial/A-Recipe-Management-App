@@ -92,17 +92,19 @@ app.use(expressLayouts)
 app.use('/uploads', express.static(path.join(__dirname, 'uploads')))
 app.use('/assets', express.static(path.join(__dirname, 'assets')))
 
-// app.use(rateLimit(
-//     {
-//         windowMs: 15 * 1000, // 15 seconds
-//         max: 20, // max requests per IP
-//         standardHeaders: true,
-//         legacyHeaders: false,
-//         handler: (req, res, next, options) => {
-//             return res.status(429).sendFile(path.join(__dirname, 'views', 'rate-limit.html'))
-//         },
-//     }
-// ))
+app.use(rateLimit(
+    {
+        windowMs: 15 * 1000, // 15 seconds
+        max: 20, // max requests per IP
+        standardHeaders: true,
+        legacyHeaders: false,
+        handler: (req, res, next, options) => res
+            .status(429)
+            .sendFile(
+                path.join(__dirname, 'views', 'rate-limit.html')
+            ),
+    }
+))
 
 app.use('/api', siteRoutes)
 app.use('/', serverRoutes)

@@ -44,8 +44,10 @@ export const globalErrorHandler = (err, req, res, next) => {
     }
 
     // For API requests (JSON response)
-    return res.status(statusCode).json({
-        success: false,
-        message: err.message || 'Something went wrong',
-    })
+    return res.status(statusCode).json(
+        {
+            success: false,
+            message: err.message || 'Something went wrong',
+        }
+    )
 }

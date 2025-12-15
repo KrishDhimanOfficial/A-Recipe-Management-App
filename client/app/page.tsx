@@ -55,11 +55,6 @@ export default function Home() {
         <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-[500px] bg-primary/20 blur-[120px] -z-10 rounded-full opacity-50 pointer-events-none" />
 
         <div className="container mx-auto max-w-6xl text-center">
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-secondary/50 border border-border mb-8 animate-fade-in-up">
-            <span className="flex h-2 w-2 rounded-full bg-green-500 animate-pulse" />
-            <span className="text-sm font-medium text-muted-foreground">v2.0 is now live</span>
-          </div>
-
           <h1 className="text-5xl md:text-7xl lg:text-8xl font-black tracking-tight mb-8 leading-[1.1]">
             Master Your <br />
             <span className="bg-clip-text text-transparent bg-linear-to-r from-primary via-purple-500 to-pink-500">
