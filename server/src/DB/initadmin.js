@@ -7,8 +7,6 @@ import SiteSettingModel from '../models/site-setting.model.js'
 
 async function initAdmin() {
     const existing = await adminModel.findOne({ where: { role: 'superAdmin' } })
-    // await SiteSettingModel.sync({ force: true })
-
 
     if (!existing) {
         const hashedPassword = await bcrypt.hash('admin', 10)
