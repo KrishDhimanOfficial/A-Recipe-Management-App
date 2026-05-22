@@ -18,7 +18,7 @@ export const asyncHandler = (fn, name = 'UnknownController') => {
         const { id, userId } = req.params;
         const wantsJSON = req.headers.accept?.includes('application/json')
 
-        if (id && !validateId(id) && !validateId(userId) && wantsJSON) throw ApiError('Invalid Request', 400)
+        if (id && !validateId(id) && wantsJSON) throw ApiError('Invalid Request', 400)
         if (id && !validateId(id) && !wantsJSON) return res.redirect('/not-found')
 
         Promise.resolve(fn(req, res, next)).catch((err) => {

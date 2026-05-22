@@ -55,13 +55,13 @@ export function AppSidebar({ viewRecipe, setrecipeId, setViewRecipeVisible, ...p
             <SidebarHeader>
                 <SidebarMenu>
                     <SidebarMenuItem>
-                        <SidebarMenuButton size="lg">
-                            <div className="bg-sidebar-primary text-sidebar-primary-foreground flex aspect-square size-8 items-center justify-center rounded-lg">
-                                <ChefHat className="size-4" />
+                        <SidebarMenuButton size="lg" className="hover:bg-primary/5 transition-colors">
+                            <div className="bg-linear-to-br from-primary to-primary/60 text-primary-foreground flex aspect-square size-10 items-center justify-center rounded-xl shadow-sm border border-primary/20">
+                                <ChefHat className="size-5" />
                             </div>
-                            <div className="grid flex-1 text-left text-sm leading-tight">
-                                <span className="truncate font-medium uppercase">DishDesk</span>
-                                <span className="truncate text-xs">Recipe Management App</span>
+                            <div className="grid flex-1 text-left text-sm leading-tight ml-1">
+                                <span className="truncate font-black text-lg tracking-tight text-foreground">DishDesk</span>
+                                <span className="truncate text-xs text-muted-foreground font-medium">Recipe Management App</span>
                             </div>
                         </SidebarMenuButton>
                     </SidebarMenuItem>
@@ -120,10 +120,11 @@ export function AppSidebar({ viewRecipe, setrecipeId, setViewRecipeVisible, ...p
                 ))}
             </SidebarContent>
             <SidebarRail />
-            <SidebarFooter>
+            <SidebarFooter className="p-4">
                 <Button
                     onClick={() => signOut()}
-                    className="w-50 my-3 mx-auto cursor-pointer">
+                    variant="ghost"
+                    className="w-full justify-center bg-red-500/10 text-red-500 hover:bg-red-500/20 hover:text-red-600 font-medium tracking-wide transition-all rounded-xl">
                     Logout
                 </Button>
             </SidebarFooter>

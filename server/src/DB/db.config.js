@@ -11,7 +11,7 @@ export const sequelize = new Sequelize(
         logging: false,
         port: config.db_port
     }
-)
+) 
 
 // Test connection
 // (async () => {

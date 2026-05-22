@@ -27,9 +27,17 @@ export const useRecipeManager = () => {
     const [recipes, setRecipes] = useState({ page: 1, total: 0, data: [] })
     const [lastestRecipes, setLastestRecipes] = useState([])
     const [recipe, setRecipe] = useState<RecipeInterface>({})
+    const [loading, setLoading] = useState({
+        fetching: false,
+        creating: false,
+        updating: false,
+        deleting: false
+    })
 
     const getRecipes = useCallback(async (page: string) => {
         try {
+            if (!session?.user?.id) return;
+            setLoading(prev => ({ ...prev, fetching: true }))
             const res = await Fetch.get(`/recipes?page=${page}&userId=${session?.user?.id}`, {})
             if (res.success) {
                 setLastestRecipes(res.latestRecipes.map((recipe: RecipeInterface) => ({ title: recipe.title, url: recipe.id })))
@@ -43,8 +51,10 @@ export const useRecipeManager = () => {
             }
         } catch (error) {
             console.error(error)
+        } finally {
+            setLoading(prev => ({ ...prev, fetching: false }))
         }
-    }, [])
+    }, [session?.user?.id])
 
     const handleRemoveUploadImage = useCallback(async (recipeId: string, img: string) => {
         try {
@@ -58,10 +68,12 @@ export const useRecipeManager = () => {
 
     const createRecipe = useCallback(async () => {
         try {
-            if (!recipe.title?.trim() || recipe.categoryIds?.length === 0) {
-                toast('Recipe title is required')
+            if (!recipe.title?.trim() || !recipe.categoryIds || recipe.categoryIds.length === 0) {
+                toast.error('Recipe title and category are required')
                 return
             }
+
+            setLoading(prev => ({ ...prev, creating: true }))
 
             const formData = new FormData()
             formData.append('recipe', JSON.stringify(recipe))
@@ -72,12 +84,20 @@ export const useRecipeManager = () => {
             }
 
             const res = await Fetch.post(`/add/recipe/${session?.user?.id}`, formData)
-            res.success && getRecipes(String(recipes.page))
-
-        } catch (error) {
+            
+            if (res.success) {
+                toast.success(res.message || 'Recipe created successfully')
+                getRecipes(String(recipes.page))
+            } else {
+                toast.error(res.message || 'Failed to create recipe')
+            }
+        } catch (error: any) {
             console.error(error)
+            toast.error(error.message || 'An unexpected error occurred')
+        } finally {
+            setLoading(prev => ({ ...prev, creating: false }))
         }
-    }, [recipe, session])
+    }, [recipe, session, getRecipes, recipes.page])
 
     const getRecipe = useCallback(async (recipeId: string) => {
         try {
@@ -91,6 +111,8 @@ export const useRecipeManager = () => {
 
     const editRecipe = useCallback(async (recipeId: string) => {
         try {
+            setLoading(prev => ({ ...prev, updating: true }))
+
             const formData = new FormData()
             formData.append('recipe', JSON.stringify(recipe))
             if (recipe.images && recipe.images instanceof FileList) {
@@ -100,22 +122,45 @@ export const useRecipeManager = () => {
             }
 
             const res = await Fetch.put(`/recipe/${recipeId}/${session?.user?.id}`, formData)
-            res.success && getRecipes(String(recipes.page)), getRecipe(recipeId)
-        } catch (error) {
+            
+            if (res.success) {
+                toast.success(res.message || 'Recipe updated successfully')
+                getRecipes(String(recipes.page))
+                getRecipe(recipeId)
+            } else {
+                toast.error(res.message || 'Failed to update recipe')
+            }
+        } catch (error: any) {
             console.error(error)
+            toast.error(error.message || 'An unexpected error occurred')
+        } finally {
+            setLoading(prev => ({ ...prev, updating: false }))
         }
-    }, [recipe, session])
+    }, [recipe, session, getRecipes, recipes.page, getRecipe])
 
     const removeRecipe = useCallback(async (recipeId: string) => {
         try {
+            setLoading(prev => ({ ...prev, deleting: true }))
             const res = await Fetch.delete(`/recipe/${recipeId}/${session?.user?.id}`)
-            res.success && getRecipes(String(recipes.page))
-        } catch (error) {
+            if (res.success) {
+                toast.success(res.message || 'Recipe deleted successfully')
+                getRecipes(String(recipes.page))
+            } else {
+                toast.error(res.message || 'Failed to delete recipe')
+            }
+        } catch (error: any) {
             console.error(error)
+            toast.error(error.message || 'An unexpected error occurred')
+        } finally {
+            setLoading(prev => ({ ...prev, deleting: false }))
         }
-    }, [recipe, session, getRecipes])
+    }, [session, getRecipes, recipes.page])
 
-    useEffect(() => { getRecipes(String(recipes.page)) }, [])
+    useEffect(() => { 
+        if (session?.user?.id) {
+            getRecipes(String(recipes.page)) 
+        }
+    }, [session?.user?.id, getRecipes])
     return {
         recipe,
         setRecipe,
@@ -127,6 +172,7 @@ export const useRecipeManager = () => {
         removeRecipe,
         getRecipe,
         handleRemoveUploadImage,
-        lastestRecipes
+        lastestRecipes,
+        loading
     }
 }

@@ -23,16 +23,19 @@ const recipeModel = sequelize.define(
             type: DataTypes.STRING
         },
         servings: {
-            type: DataTypes.INTEGER
+            type: DataTypes.STRING
         },
         prepTime: {
-            type: DataTypes.INTEGER
+            type: DataTypes.STRING
         },
         cookTime: {
-            type: DataTypes.INTEGER
+            type: DataTypes.STRING
         },
         totalTime: {
-            type: DataTypes.INTEGER
+            type: DataTypes.STRING
+        },
+        nutrition: {
+            type: DataTypes.STRING
         },
         images: {
             type: DataTypes.ARRAY(DataTypes.STRING)
