@@ -1,6 +1,6 @@
-# DISHDESK - A Recipe Management App
+#  A Recipe Management App
 
-DishDesk is a full-stack recipe management application built with the MERN stack (PostgreSQL, Express, React, Node.js). It allows users to manage recipes, ingredients, and more.
+A full-stack recipe management application built with the MERN stack (PostgreSQL, Express, React, Node.js). It allows users to manage recipes, ingredients, and more.
 
 ## Prerequisites
 
